@@ -62,6 +62,22 @@ $('board').onclick = choose; $('rels').onclick = choose;
 drawEra();
 const boardRO = new ResizeObserver(layout); boardRO.observe($('board'));
 
+/* 世界地图 */
+document.body.insertAdjacentHTML('afterbegin', MARKS.defs);
+$('routes').innerHTML = ROUTES.map((r, i) => `<button type="button" data-i="${i}">${r.n}<small>${r.y}</small></button>`).join('');
+$('pins').innerHTML = PLACES.map((p, i) => `<button type="button" class="pinb${/hizuru|odiha/.test(p[0]) ? ' flip' : ''}" data-p="${i}" style="${MAP.pin(p)}" aria-label="${p[1]}"><i>${i + 1}</i><span>${p[1]}</span></button>`).join('');
+$('places').innerHTML = PLACES.map((p, i) => `<li><button type="button" data-p="${i}"><i>${i + 1}</i><span><b>${p[1]}</b>${p[4]}</span></button></li>`).join('');
+$('regionLegend').innerHTML = Object.entries(REGION).map(([k, v]) => `<span class="k${k}"><i></i>${v}</span>`).join('');
+$('inner').innerHTML = MAP.inner();
+$('towns').innerHTML = WALLS.filter(t => !/侧城区$/.test(t[3])).map(t => `<li><b>${t[0]}</b> ${t[3]}</li>`).join('');
+const drawRoute = i => { const r = ROUTES[i]; press($('routes'), i); reveal($('routes'), i); $('tiles').innerHTML = MAP.world(r); $('routeName').textContent = `${r.y}：${r.n}`; $('routeText').textContent = r.d;
+  document.querySelectorAll('[data-p]').forEach(b => b.classList.toggle('via', r.via.includes(PLACES[b.dataset.p][0]))); spot(-1); };
+let spotAt = -1;
+const spot = i => { spotAt = i; document.querySelectorAll('[data-p]').forEach(b => b.classList.toggle('on', +b.dataset.p === i)); };
+$('routes').onclick = ev => { const b = ev.target.closest('button'); if (b) drawRoute(+b.dataset.i); };
+$('pins').onclick = $('places').onclick = ev => { const b = ev.target.closest('[data-p]'); if (b) spot(+b.dataset.p === spotAt ? -1 : +b.dataset.p); };
+drawRoute(5);
+
 /* 十四章故事线 */
 let ch = 0;
 $('chapNav').innerHTML = CHAPTERS.map((c, i) => `<button type="button" data-i="${i}">${c.t}<small>${c.y}</small></button>`).join('');
@@ -101,19 +117,24 @@ drawEv();
 const Y0 = 829, Y1 = 854, pc = y => (y - Y0) / (Y1 - Y0) * 100;
 $('sideLegend').innerHTML = Object.entries(SIDE).map(([k, v]) => `<span class="f-${k}"><i></i>${v}</span>`).join('');
 $('lanes').innerHTML = `<div class="axis"><b></b><div>${[829, 832, 837, 842, 845, 850, 854].map(y => `<span style="left:${pc(y)}%">${y}</span>`).join('')}</div></div>` + TITANS.map(t => `<button type="button" class="lane" data-t="${t.id}"><b>${ART.glyph(t.id)}${t.name}</b><span class="bar">${LANES[t.id].map(([n, a, b, s, note]) => `<span class="f-${s}" style="left:${pc(a)}%;width:calc(${pc(b) - pc(a)}% - 2px)" title="${n}，${a}—${b}年，${SIDE[s]}${note ? '。' + note : ''}">${n}</span>`).join('')}</span></button>`).join('');
+$('powers').innerHTML = TITANS.map(t => `<button type="button" data-t="${t.id}">${MARKS.powers[t.id]}<b>${t.name}</b><small>${t.power}</small></button>`).join('');
 const drawTitan = id => {
-  const t = T[id]; press($('lanes'), TITANS.indexOf(t));
+  const t = T[id]; press($('lanes'), TITANS.indexOf(t)); press($('powers'), TITANS.indexOf(t));
   $('titan').innerHTML = `<div><header>${ART.glyph(id)}<h3>${t.name}</h3></header><p>${t.detail}</p><dl><dt>特有能力</dt><dd>${t.power}</dd><dt>弱点与限制</dt><dd>${t.limit}</dd><dt>在故事里的作用</dt><dd>${t.role}</dd></dl></div>
     <div><h4>已知传承</h4><ol class="chain">${t.chain.map(([n, y, d]) => `<li><b>${n}</b> <small>${y}${d ? `<br>${d}` : ''}</small></li>`).join('')}</ol></div>
     <div class="hs"><h4>体型比较（约）</h4>${TITANS.map(x => `<div class="${x.id === id ? 'on' : ''}"><span>${x.name}</span><i style="width:${x.h / 60 * 100}%"></i><span>${x.h} 米</span></div>`).join('')}</div>`;
 };
+$('powers').onclick = ev => { const b = ev.target.closest('[data-t]'); if (b) { drawTitan(b.dataset.t); $('titan').scrollIntoView({ block: 'nearest' }); } };
 $('lanes').onclick = ev => { const b = ev.target.closest('[data-t]'); if (b) drawTitan(b.dataset.t); };
 drawTitan('founding');
+
+/* 武器 */
+$('arms').innerHTML = ARMS.map(a => `<li><div class="sheet">${MARKS.arms[a[0]]}</div><h3>${a[1]}</h3><small>${a[2]}</small><dl><dt>怎么用</dt><dd>${a[3]}</dd><dt>弱点</dt><dd>${a[4]}</dd><dt>意义</dt><dd>${a[5]}</dd></dl></li>`).join('');
 
 /* 人物、概念、集数 */
 const PF = [['', '全部'], ['paradis', '帕拉迪岛'], ['marley', '马莱'], ['eldia', '大陆复权派与始祖'], ['other', '其他势力']];
 $('pfilter').innerHTML = PF.map(([k, v]) => `<button type="button" data-k="${k}">${v}</button>`).join('');
-const drawP = i => { press($('pfilter'), i); $('plist').innerHTML = PEOPLE.filter(p => !PF[i][0] || p[1] === PF[i][0]).map(p => `<li class="f-${p[1]}"><h3>${p[0]}</h3><small>${p[2]}</small><p>${p[3]}</p><p>${p[4]}</p></li>`).join(''); };
+const drawP = i => { press($('pfilter'), i); $('plist').innerHTML = PEOPLE.filter(p => !PF[i][0] || p[1] === PF[i][0]).map(p => `<li class="f-${p[1]}">${MARKS.emblem(p[0])}<div><h3>${p[0]}</h3><p class="sign">${MARKS.E[p[0]][1]}：${MARKS.E[p[0]][2]}</p><small>${p[2]}</small><p>${p[3]}</p><p class="fate">${p[4]}</p></div></li>`).join(''); };
 $('pfilter').onclick = ev => { const b = ev.target.closest('button'); if (b) drawP(PF.findIndex(x => x[0] === b.dataset.k)); };
 drawP(0);
 $('tlist').innerHTML = TERMS.map(([a, b]) => `<div><h3>${a}</h3><p>${b}</p></div>`).join('');

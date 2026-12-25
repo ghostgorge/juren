@@ -9,6 +9,8 @@
 - `js/data.js`：九大巨人、传承年份、八个时期的势力关系
 - `js/story.js`：十四章故事线、编年事件、人物、概念
 - `js/art.js`：原创 SVG 插图与图标
+- `js/marks.js`：人物纹章、能力图解、武器图解与说明
+- `js/map.js`：世界地图、路线、墙内方位
 - `js/app.js`、`css/style.css`：界面与交互
 - `tools/check.js`：修改数据后运行 `node tools/check.js` 自检
 - `PLAN.md`：制作计划与进度

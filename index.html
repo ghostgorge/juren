@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>进击的巨人剧情图谱</title>
-<meta name="claude:search" content="《进击的巨人》动画版剧情图谱，中文，含全剧剧透。读者可以切换八个时期查看势力关系与九大巨人归属，翻阅十四章故事线，按历史或动画揭示顺序浏览编年时间线，并查看人物与概念。海蓝与朱红配色，配原创风景插图。也可称为剧情梳理、时间线、关系图。">
+<meta name="claude:search" content="《进击的巨人》动画版剧情图谱，中文，含全剧剧透。读者可以切换时期查看势力关系与九大巨人归属，在六角拼块世界地图上看路线，翻阅十四章故事线与编年时间线，查看九种能力图解、武器原理图和人物纹章。海蓝与朱红配色，图形均为原创。也可称为剧情梳理、世界地图、关系图。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d4a52'/%3E%3Cg fill='none' stroke='%23fbe5cc' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 16h6q5 0 14-9M12 16h14M12 16q5 0 14 9'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@900&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="css/style.css">
@@ -21,7 +21,7 @@
 </header>
 
 <nav class="scroll" aria-label="页面板块">
-  <a href="#situation">局势沙盘</a><a href="#story">十四章故事线</a><a href="#timeline">编年时间线</a><a href="#titans">九大巨人</a><a href="#people">人物</a><a href="#terms">关键概念</a><a href="#notes">说明</a>
+  <a href="#situation">局势沙盘</a><a href="#world">世界地图</a><a href="#story">十四章故事线</a><a href="#timeline">编年时间线</a><a href="#titans">九大巨人</a><a href="#gear">武器装备</a><a href="#people">人物</a><a href="#terms">关键概念</a><a href="#notes">说明</a>
 </nav>
 
 <main>
@@ -37,6 +37,21 @@
     </div>
   </div>
   <div class="legend" id="relLegend"></div>
+</section>
+
+<section class="band tint" id="world">
+  <h2>世界地图：故事在哪里发生</h2>
+  <p class="lead">选一条路线，看人和巨人怎样跨过这片海。点编号查看地点。</p>
+  <div class="routes scroll" id="routes" role="group" aria-label="选择路线"></div>
+  <div class="atlas">
+    <div>
+      <div class="globe" id="globe"><div id="tiles"></div><div id="pins"></div></div>
+      <div class="legend" id="regionLegend"></div>
+      <p class="fine">示意图，不按比例，也非官方地图。地点位置取大致的相对关系，奥迪哈与萨拉特要塞的确切位置各处说法不一。</p>
+    </div>
+    <div class="spot"><div aria-live="polite"><h3 id="routeName"></h3><p id="routeText"></p></div><ol id="places"></ol></div>
+  </div>
+  <div class="within"><div id="inner"></div><div><h3>放大看：三重高墙之内</h3><p>三重墙由外到内是玛利亚、罗塞、希娜，越往里越安全，也越富有。各城区凸出在墙的四个方向，作用是把巨人引到一处集中防守。红色叉号是两次被攻破的地方，都在正南。</p><ul id="towns"></ul></div></div>
 </section>
 
 <section class="band deep" id="story">
@@ -64,11 +79,20 @@
   <p class="lead">每一行是一种巨人，每一段是一位持有者，颜色代表当时由哪一方掌握。点任意一行看能力与完整传承。</p>
   <div class="legend" id="sideLegend"></div>
   <div class="scroll"><div class="lanes" id="lanes"></div></div>
+  <h3 class="sub">九种能力，一图看懂</h3>
+  <div class="powers" id="powers"></div>
   <article class="titan" id="titan" aria-live="polite"></article>
 </section>
 
-<section class="band" id="people">
-  <h2>人物：立场与结局</h2>
+<section class="band" id="gear">
+  <h2>武器与装备：怎么用，克制谁</h2>
+  <p class="lead">人类对抗巨人的办法一直在变：先学会靠近，再学会击穿，最后让巨人不再重要。图中只画工作原理。</p>
+  <ol class="arms" id="arms"></ol>
+</section>
+
+<section class="band tint" id="people">
+  <h2>人物：一枚纹章，一种命运</h2>
+  <p class="lead">每枚纹章用一件象征物概括这个人。底色代表阵营，含义写在名字下方。</p>
   <div class="seg wrap" id="pfilter" role="group" aria-label="按阵营筛选"></div>
   <ul class="people" id="plist"></ul>
 </section>
@@ -83,7 +107,7 @@
   <div class="notes">
     <div><h3>年份的可信度</h3><p>“确定”指动画中明确给出，或可由固定节点直接得到。“推算”由年龄、十三年期限等倒推。“约”指设定本身模糊，或各处资料说法不一。</p></div>
     <div><h3>范围与译名</h3><p>内容以动画版为准，不采用只见于漫画、小说或外传的情节。人名地名取常见中文译法，不同字幕组可能略有差异。</p></div>
-    <div><h3>图片与版权</h3><p>本站插图均为原创绘制，没有使用动画截图。《进击的巨人》原作者为谏山创，作品权利归讲谈社及动画制作委员会所有。</p></div>
+    <div><h3>图片与版权</h3><p>本站插图均为原创绘制，没有使用动画截图。人物用象征纹章表示，巨人与武器用原理图解表示，不描摹动画中的人物、巨人与装备造型。《进击的巨人》原作者为谏山创，作品权利归讲谈社及动画制作委员会所有。</p></div>
   </div>
   <h3>动画集数对照</h3>
   <table class="stack"><thead><tr><th>季度</th><th>总集数</th><th>播出时间</th><th>对应章节</th></tr></thead><tbody id="seasons"></tbody></table>
@@ -91,6 +115,6 @@
 </main>
 <footer class="band deep"><p>《进击的巨人》动画版剧情图谱，初稿。</p><a href="#situation">回到局势沙盘</a></footer>
 
-<script src="js/data.js"></script><script src="js/story.js"></script><script src="js/art.js"></script><script src="js/app.js"></script>
+<script src="js/data.js"></script><script src="js/story.js"></script><script src="js/art.js"></script><script src="js/marks.js"></script><script src="js/map.js"></script><script src="js/app.js"></script>
 </body>
 </html>
